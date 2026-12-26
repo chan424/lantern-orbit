@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lantern Orbit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Lantern Orbit</h1>
+    <p>Interactive orbital laboratory</p>
+  </header>
+  <main>
+    <section class="controls">
+      <div class="panel">
+        <h2>Central body</h2>
+        <label>Mass (solar units) <input type="range" id="sunMass" min="0.1" max="5" step="0.1" value="1"></label>
+        <span id="sunMassVal">1.0</span>
+      </div>
+      <div class="panel">
+        <h2>Add body</h2>
+        <label>Distance (AU) <input type="number" id="dist" min="0.1" max="10" step="0.1" value="1"></label>
+        <label>Mass (Earth units) <input type="number" id="mass" min="0.01" max="100" step="0.01" value="1"></label>
+        <label>Tangential speed (AU/year) <input type="number" id="speed" min="0" max="20" step="0.1" value="6.28"></label>
+        <button id="addBtn">Add body</button>
+        <button id="circularBtn">Set circular speed</button>
+      </div>
+      <div class="panel">
+        <h2>Simulation</h2>
+        <button id="pauseBtn">Pause</button>
+        <button id="resetBtn">Reset</button>
+        <button id="clearBtn">Clear bodies</button>
+        <label>Time scale <input type="range" id="timeScale" min="0.1" max="20" step="0.1" value="1"></label>
+        <span id="timeScaleVal">1×</span>
+      </div>
+      <div class="panel">
+        <h2>Saved setups</h2>
+        <button id="saveBtn">Save current</button>
+        <select id="loadSelect"></select>
+        <button id="loadBtn">Load</button>
+        <button id="deleteBtn">Delete</button>
+      </div>
+    </section>
+    <section class="view">
+      <canvas id="canvas" width="800" height="600"></canvas>
+      <div class="info" id="info">
+        <p>Add bodies and watch orbits. Circular velocity for distance a and solar mass M is about 2π √(M/a) AU/year.</p>
+        <p>Kepler: period² proportional to distance³ for the same central mass.</p>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
